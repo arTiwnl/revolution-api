@@ -1,9 +1,11 @@
-# Evolution API — Fork com correções de estabilidade e segurança
+# Revolution API
 
-Este é um fork do [Evolution API](https://github.com/EvolutionAPI/evolution-api) focado em corrigir bugs reais de estabilidade de sessão, webhooks, integração com Chatwoot e a interface de gerenciamento (Manager), encontrados e corrigidos em auditoria de código + testes contra ambiente real.
+API REST para WhatsApp mantida de forma independente, com foco em estabilidade de sessão, webhooks, integração com Chatwoot e na interface de gerenciamento (Manager).
 
-> Documentação original do projeto: [doc.evolution-api.com](https://doc.evolution-api.com)
-> Fork do Manager (frontend): [evolution-manager-v2](./evolution-manager-v2)
+A Revolution API é baseada na [Evolution API](https://github.com/EvolutionAPI/evolution-api), da Evolution Foundation, e dá continuidade ao suporte a partir da versão 2.3.8. Este projeto não é afiliado nem endossado pela Evolution Foundation. Os créditos e termos originais estão em [LICENSE](./LICENSE), [NOTICE](./NOTICE) e [TRADEMARKS.md](./TRADEMARKS.md).
+
+> Documentação da API: disponível em `/docs` na sua instância
+> Manager (frontend): [evolution-manager-v2](./evolution-manager-v2)
 
 ## Imagem Docker
 

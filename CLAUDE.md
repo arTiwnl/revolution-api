@@ -4,7 +4,7 @@ This file provides comprehensive guidance to Claude AI when working with the Evo
 
 ## Project Overview
 
-**Evolution API** is a powerful, production-ready REST API for WhatsApp communication that supports multiple WhatsApp providers:
+**Revolution API** (an independently maintained continuation of Evolution API) is a powerful, production-ready REST API for WhatsApp communication that supports multiple WhatsApp providers:
 - **Baileys** (WhatsApp Web) - Open-source WhatsApp Web client
 - **Meta Business API** - Official WhatsApp Business API
 - **Evolution API** - Custom WhatsApp integration

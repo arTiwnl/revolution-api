@@ -17,3 +17,9 @@ This product includes software derived from CodeChat WhatsApp API
 The CodeChat project implemented the Baileys library
 (https://github.com/WhiskeySockets/Baileys), which Evolution API also uses for
 its WhatsApp Web integration.
+
+Revolution API
+
+Revolution API is a modified version of Evolution API, maintained independently.
+It is not affiliated with or endorsed by Evolution Foundation. Source files have
+been changed from the original; see the git history for details.
