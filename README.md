@@ -14,9 +14,10 @@ A Revolution API é baseada na [Evolution API](https://github.com/EvolutionAPI/e
 ## Imagem Docker
 
 ```
-artiwnl/evolution-api:fixed
-artiwnl/evolution-api:2.3.8-fixed
+artiwnl/revolution-api:latest
 ```
+
+> A primeira imagem com o novo nome ainda não foi publicada. Até lá, use `artiwnl/evolution-api:2.3.8-fixed`.
 
 Já inclui o Manager corrigido embutido em `/manager`.
 
