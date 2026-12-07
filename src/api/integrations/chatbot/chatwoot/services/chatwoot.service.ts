@@ -240,7 +240,7 @@ export class ChatwootService {
         organization ? organization : 'RevolutionAPI',
         logo
           ? logo
-          : 'https://raw.githubusercontent.com/arTiwnl/evolution-api-fix/main/public/images/revolution/revolution-icon.png',
+          : 'https://raw.githubusercontent.com/arTiwnl/revolution-api/main/public/images/revolution/revolution-icon.png',
       )) as any);
 
     if (!contact) {
