@@ -1,3 +1,4 @@
+import { buildOpenApiDocument } from '@api/docs/openapi';
 import { authGuard } from '@api/guards/auth.guard';
 import { instanceExistsGuard, instanceLoggedGuard } from '@api/guards/instance.guard';
 import Telemetry from '@api/guards/telemetry.guard';
@@ -13,6 +14,7 @@ import { NextFunction, Request, Response, Router } from 'express';
 import fs from 'fs';
 import mimeTypes from 'mime-types';
 import path from 'path';
+import swaggerUi from 'swagger-ui-express';
 
 import { BusinessRouter } from './business.router';
 import { CallRouter } from './call.router';
@@ -76,7 +78,7 @@ const metricsBasicAuth = (req: Request, res: Response, next: NextFunction) => {
 
   const auth = req.get('Authorization');
   if (!auth || !auth.startsWith('Basic ')) {
-    res.set('WWW-Authenticate', 'Basic realm="Evolution API Metrics"');
+    res.set('WWW-Authenticate', 'Basic realm="Revolution API Metrics"');
     return res.status(401).send('Authentication required');
   }
 
@@ -164,6 +166,20 @@ if (metricsConfig.ENABLED) {
 
 router.use('/connect', new ConnectRouter().router);
 
+if (!serverConfig.DISABLE_DOCS) {
+  const openApiDocument = buildOpenApiDocument(packageJson.version);
+
+  router.get('/docs/openapi.json', (req, res) => res.json(openApiDocument));
+  router.use(
+    '/docs',
+    swaggerUi.serve,
+    swaggerUi.setup(openApiDocument, {
+      customSiteTitle: 'Revolution API - Documentação',
+      swaggerOptions: { persistAuthorization: true, docExpansion: 'none', filter: true },
+    }),
+  );
+}
+
 if (!serverConfig.DISABLE_MANAGER) router.use('/manager', new ViewsRouter().router);
 
 router.get('/assets/*', (req, res) => {
@@ -200,11 +216,11 @@ router
   .get('/', async (req, res) => {
     res.status(HttpStatus.OK).json({
       status: HttpStatus.OK,
-      message: 'Welcome to the Evolution API, it is working!',
+      message: 'Welcome to the Revolution API, it is working!',
       version: packageJson.version,
       clientName: databaseConfig.CONNECTION.CLIENT_NAME,
       manager: !serverConfig.DISABLE_MANAGER ? `${req.protocol}://${req.get('host')}/manager` : undefined,
-      documentation: `https://doc.evolution-api.com`,
+      documentation: !serverConfig.DISABLE_DOCS ? `${req.protocol}://${req.get('host')}/docs` : undefined,
       whatsappWebVersion: (await fetchLatestWaWebVersion({})).version.join('.'),
       baileysVersion: await checkBaileysVersion(),
     });
