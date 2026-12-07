@@ -13,7 +13,7 @@ export interface TelemetryData {
 export const sendTelemetry = async (route: string): Promise<void> => {
   const telemetryConfig = configService.get<Telemetry>('TELEMETRY');
 
-  if (!telemetryConfig.ENABLED) {
+  if (!telemetryConfig.ENABLED || !telemetryConfig.URL) {
     return;
   }
 
@@ -27,11 +27,8 @@ export const sendTelemetry = async (route: string): Promise<void> => {
     timestamp: new Date(),
   };
 
-  const url =
-    telemetryConfig.URL && telemetryConfig.URL !== '' ? telemetryConfig.URL : 'https://log.evolution-api.com/telemetry';
-
   axios
-    .post(url, telemetry)
+    .post(telemetryConfig.URL, telemetry)
     .then(() => {})
     .catch(() => {});
 };
