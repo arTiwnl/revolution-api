@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/images/revolution/banner.png" alt="Revolution API" width="100%">
+</p>
+
 # Revolution API
 
 API REST para WhatsApp mantida de forma independente, com foco em estabilidade de sessão, webhooks, integração com Chatwoot e na interface de gerenciamento (Manager).
@@ -5,7 +9,7 @@ API REST para WhatsApp mantida de forma independente, com foco em estabilidade d
 A Revolution API é baseada na [Evolution API](https://github.com/EvolutionAPI/evolution-api), da Evolution Foundation, e dá continuidade ao suporte a partir da versão 2.3.8. Este projeto não é afiliado nem endossado pela Evolution Foundation. Os créditos e termos originais estão em [LICENSE](./LICENSE), [NOTICE](./NOTICE) e [TRADEMARKS.md](./TRADEMARKS.md).
 
 > Documentação da API: disponível em `/docs` na sua instância
-> Manager (frontend): [evolution-manager-v2](./evolution-manager-v2)
+> Manager (frontend): embutido em `/manager`, com o código-fonte em [evolution-manager-v2](./evolution-manager-v2). Para recompilar: `./manager_install.sh`
 
 ## Imagem Docker
 
