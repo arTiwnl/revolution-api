@@ -1,9 +1,7 @@
 name: Build Docker image
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   build_deploy:
@@ -22,7 +20,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: evoapicloud/evolution-api
+          images: artiwnl/revolution-api
           tags: latest
 
       - name: Set up QEMU
