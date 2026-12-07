@@ -1,5 +1,5 @@
 {
-  "name": "evolution-api",
+  "name": "revolution-api",
   "version": "2.3.8",
   "description": "Rest api for communication with WhatsApp",
   "main": "./dist/main.js",
@@ -25,7 +25,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/EvolutionAPI/evolution-api.git"
+    "url": "git+https://github.com/arTiwnl/evolution-api-fix.git"
   },
   "keywords": [
     "chat",
@@ -49,9 +49,9 @@
   },
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/EvolutionAPI/evolution-api/issues"
+    "url": "https://github.com/arTiwnl/evolution-api-fix/issues"
   },
-  "homepage": "https://github.com/EvolutionAPI/evolution-api#readme",
+  "homepage": "https://github.com/arTiwnl/evolution-api-fix#readme",
   "lint-staged": {
     "src/**/*.{ts,js}": [
       "eslint --fix"
@@ -78,7 +78,7 @@
     "amqplib": "^0.10.5",
     "audio-decode": "^2.2.3",
     "axios": "^1.7.9",
-    "baileys": "^7.0.0-rc14",
+    "baileys": "^7.1.1",
     "class-validator": "^0.14.1",
     "compression": "^1.7.5",
     "cors": "^2.8.5",
