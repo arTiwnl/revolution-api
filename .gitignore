@@ -46,3 +46,8 @@ lerna-debug.log*
 .tool-versions
 
 /prisma/migrations/*
+
+# Capturas e arquivos com dados de clientes
+/print_cliente/
+/*.jpeg
+/*.jpg

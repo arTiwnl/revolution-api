@@ -21,6 +21,18 @@ Já inclui o Manager corrigido embutido em `/manager`. A imagem publicada é par
 
 ---
 
+## API key obrigatória
+
+Não existe chave padrão. Defina `AUTHENTICATION_API_KEY` no seu compose ou `.env`, ou a API não inicia. Para gerar uma:
+
+```bash
+openssl rand -hex 32
+```
+
+Se você usava a chave de exemplo (do `.env.example` antigo) ou não definia nenhuma, **troque agora**: esses valores são públicos.
+
+---
+
 ## Página de conexão (`/connect`)
 
 Recurso novo da Revolution API: uma página para a própria pessoa conectar o WhatsApp dela, **sem precisar da API key nem de acesso ao Manager**.

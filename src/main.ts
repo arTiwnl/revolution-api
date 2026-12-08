@@ -32,6 +32,17 @@ async function initWA() {
 
 async function bootstrap() {
   const logger = new Logger('SERVER');
+
+  // There is no default global key: a key published in the source would give anyone full control.
+  const globalKey = configService.get<Auth>('AUTHENTICATION').API_KEY.KEY;
+  if (!globalKey) {
+    logger.error('AUTHENTICATION_API_KEY is not set. Generate one with: openssl rand -hex 32');
+    process.exit(1);
+  }
+  if (['BQYHJGJHJ', '429683C4C977415CAAFCCE10F7D57E11'].includes(globalKey)) {
+    logger.warn('AUTHENTICATION_API_KEY is a publicly known example value. Replace it now.');
+  }
+
   const app = express();
 
   let providerFiles: ProviderFiles = null;
