@@ -17,6 +17,9 @@ services:
       - dokploy-network
     env_file:
       - .env
+    environment:
+      # Senha da página /connect. Vazia = página desligada. Defina no .env.
+      - CONNECT_PAGE_PASSWORD=${CONNECT_PAGE_PASSWORD:-}
     expose:
       - "8080"
 

@@ -17,11 +17,41 @@ A Revolution API é baseada na [Evolution API](https://github.com/EvolutionAPI/e
 artiwnl/revolution-api:latest
 ```
 
-> A primeira imagem com o novo nome ainda não foi publicada. Até lá, use `artiwnl/evolution-api:2.3.8-fixed`.
+Já inclui o Manager corrigido embutido em `/manager`. A imagem publicada é para `amd64`.
 
-Já inclui o Manager corrigido embutido em `/manager`.
+---
 
-A página de conexão por conta própria (`/connect`) vem desligada. Para ativá-la, defina `CONNECT_PAGE_PASSWORD` com uma senha longa e exclusiva.
+## Página de conexão (`/connect`)
+
+Recurso novo da Revolution API: uma página para a própria pessoa conectar o WhatsApp dela, **sem precisar da API key nem de acesso ao Manager**.
+
+Ela vem **desligada**. Para ativar, defina `CONNECT_PAGE_PASSWORD` no seu compose:
+
+```yaml
+services:
+  api:
+    image: artiwnl/revolution-api:latest
+    environment:
+      - CONNECT_PAGE_PASSWORD=troque-por-uma-senha-longa-e-exclusiva
+```
+
+Se você já usa `env_file`, pode colocar a linha `CONNECT_PAGE_PASSWORD=...` no `.env`. Depois, recrie o container com `docker compose up -d`.
+
+### Como usar
+
+1. Crie a instância no Manager (a página não cria instâncias).
+2. Envie para a pessoa o link `https://seu-dominio.com/connect?instance=NOME_DA_INSTANCIA` e a senha.
+3. Ela digita a senha e escolhe entre **código de pareamento** ou **QR Code**.
+4. No celular: WhatsApp → Aparelhos conectados → Conectar um aparelho.
+
+Para o código de pareamento, se a instância já tiver um número salvo, ele é usado automaticamente. Caso contrário, a página pede o número com DDD.
+
+### Segurança
+
+- Não existe senha padrão. Sem `CONNECT_PAGE_PASSWORD`, `/connect` responde 404.
+- A senha é **a mesma para todas as instâncias**: quem a tiver consegue conectar qualquer instância cujo nome conheça.
+- Após 8 tentativas erradas, o IP fica bloqueado por 10 minutos. Atrás de um proxy reverso, todos os visitantes podem contar como o mesmo IP.
+- Use sempre HTTPS.
 
 ---
 

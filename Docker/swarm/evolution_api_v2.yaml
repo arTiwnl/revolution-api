@@ -10,6 +10,8 @@ services:
     environment:
       - SERVER_URL=https://evo2.site.com
       - DEL_INSTANCE=false
+      # Senha da página /connect. Vazia = página desligada.
+      - CONNECT_PAGE_PASSWORD=
       - DATABASE_PROVIDER=postgresql
       - DATABASE_CONNECTION_URI=postgresql://postgres:SENHA@postgres:5432/evolution
       - DATABASE_SAVE_DATA_INSTANCE=true
