@@ -3,7 +3,6 @@ import { createHash, timingSafeEqual } from 'crypto';
 import { NextFunction, Request, Response, Router } from 'express';
 import path from 'path';
 
-const DEFAULT_PASSWORD = 'Scale@2026';
 const MAX_FAILS = 8;
 const BLOCK_MS = 10 * 60 * 1000;
 
@@ -23,7 +22,7 @@ function checkPassword(req: Request, res: Response, next: NextFunction) {
     return res.status(429).json({ error: 'Muitas tentativas. Aguarde alguns minutos.' });
   }
 
-  const expected = process.env.CONNECT_PAGE_PASSWORD || DEFAULT_PASSWORD;
+  const expected = process.env.CONNECT_PAGE_PASSWORD;
   if (!timingSafeEqual(sha(req.body?.password), sha(expected))) {
     const count = entry && entry.until > now ? entry.count + 1 : 1;
     fails.set(ip, { count, until: now + BLOCK_MS });
@@ -60,6 +59,12 @@ export class ConnectRouter {
   public readonly router: Router = Router();
 
   constructor() {
+    // The page only exists when the operator chooses a password: there is no default.
+    this.router.use((req, res, next) => {
+      if (!process.env.CONNECT_PAGE_PASSWORD) return res.status(404).json({ error: 'Página de conexão desativada.' });
+      next();
+    });
+
     this.router.get('/', (req, res) => {
       res.set('Cache-Control', 'no-store');
       res.sendFile(path.join(process.cwd(), 'public', 'connect.html'));

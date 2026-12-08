@@ -21,6 +21,8 @@ artiwnl/revolution-api:latest
 
 Já inclui o Manager corrigido embutido em `/manager`.
 
+A página de conexão por conta própria (`/connect`) vem desligada. Para ativá-la, defina `CONNECT_PAGE_PASSWORD` com uma senha longa e exclusiva.
+
 ---
 
 ## Bugs corrigidos
